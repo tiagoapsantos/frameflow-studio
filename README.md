@@ -4,6 +4,8 @@ Protótipo local de animação 2D para Windows, construído com React, TypeScrip
 
 Inclui importação PNG/WebP, editor visual, keyframes, grupos, referências visuais, biblioteca IndexedDB e backups portáteis. O objetivo é oferecer um fluxo acessível de animação 2D para projetos locais e de portefólio.
 
+Este repositório é uma demonstração técnica pessoal para portefólio, não um produto comercial; não são disponibilizados instaladores ou aplicações Windows distribuídas. O código próprio ainda não tem licença declarada; as dependências mantêm os seus próprios termos.
+
 ## Começar
 
 Requer Windows, Node.js e npm, espaço livre e um navegador compatível para o Remotion. Ambiente testado: Node.js 26.13.0 e npm 11.20.0; outras versões não foram verificadas. A renderização pode usar o Microsoft Edge instalado.
