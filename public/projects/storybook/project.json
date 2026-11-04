@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "id": "storybook",
+  "name": "Uma história em movimento",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "durationInFrames": 240
+  },
+  "assets": {},
+  "layers": [
+    {
+      "id": "bg",
+      "label": "Fundo",
+      "type": "shape",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1920,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 0,
+      "tracks": [],
+      "shape": "rectangle",
+      "color": "#182544"
+    },
+    {
+      "id": "sun",
+      "label": "Sol",
+      "type": "shape",
+      "x": 710,
+      "y": 190,
+      "width": 240,
+      "height": 240,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 1,
+      "tracks": [
+        {
+          "property": "y",
+          "keyframes": [
+            {
+              "frame": 80,
+              "value": -240,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 125,
+              "value": 190
+            }
+          ]
+        }
+      ],
+      "shape": "ellipse",
+      "color": "#f5d98b"
+    },
+    {
+      "id": "hill",
+      "label": "Colina",
+      "type": "shape",
+      "x": -160,
+      "y": 1430,
+      "width": 1400,
+      "height": 700,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 2,
+      "tracks": [
+        {
+          "property": "y",
+          "keyframes": [
+            {
+              "frame": 38,
+              "value": 1920,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 85,
+              "value": 1430
+            }
+          ]
+        }
+      ],
+      "shape": "ellipse",
+      "color": "#547d72"
+    },
+    {
+      "id": "book",
+      "label": "Livro",
+      "type": "shape",
+      "x": 160,
+      "y": 1050,
+      "width": 380,
+      "height": 490,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 3,
+      "tracks": [
+        {
+          "property": "x",
+          "keyframes": [
+            {
+              "frame": 20,
+              "value": -380,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 68,
+              "value": 160
+            }
+          ]
+        }
+      ],
+      "shape": "rectangle",
+      "color": "#e5a78d",
+      "radius": 28
+    },
+    {
+      "id": "friends",
+      "label": "Grupo de formas",
+      "type": "group",
+      "x": 600,
+      "y": 1010,
+      "width": 300,
+      "height": 360,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 4,
+      "tracks": [
+        {
+          "property": "x",
+          "keyframes": [
+            {
+              "frame": 55,
+              "value": 1100,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 110,
+              "value": 600
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "frame": 55,
+              "value": -10,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 110,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "children": [
+        {
+          "id": "friend-body",
+          "label": "Corpo",
+          "type": "shape",
+          "x": 15,
+          "y": 100,
+          "width": 260,
+          "height": 260,
+          "scale": 1,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "z": 0,
+          "tracks": [],
+          "shape": "ellipse",
+          "color": "#a6e9cd"
+        },
+        {
+          "id": "friend-head",
+          "label": "Cabeça",
+          "type": "shape",
+          "x": 55,
+          "y": 0,
+          "width": 180,
+          "height": 180,
+          "scale": 1,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "z": 1,
+          "tracks": [],
+          "shape": "ellipse",
+          "color": "#f5d98b"
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "label": "Título inicial",
+      "type": "text",
+      "x": 110,
+      "y": 470,
+      "width": 860,
+      "height": 320,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 5,
+      "tracks": [
+        {
+          "property": "opacity",
+          "keyframes": [
+            {
+              "frame": 40,
+              "value": 1,
+              "easing": "linear"
+            },
+            {
+              "frame": 72,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "text": "Uma história\nem movimento",
+      "color": "#ffffff",
+      "fontSize": 104,
+      "fontWeight": 700,
+      "visibility": {
+        "from": 0,
+        "to": 72
+      }
+    },
+    {
+      "id": "final",
+      "label": "Título final",
+      "type": "text",
+      "x": 120,
+      "y": 350,
+      "width": 840,
+      "height": 240,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 6,
+      "tracks": [
+        {
+          "property": "opacity",
+          "keyframes": [
+            {
+              "frame": 125,
+              "value": 0,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 165,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Cada imagem\ntem uma história.",
+      "color": "#ffffff",
+      "fontSize": 88,
+      "fontWeight": 700
+    }
+  ]
+}

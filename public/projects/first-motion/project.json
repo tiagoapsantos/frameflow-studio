@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "first-motion",
+  "name": "Primeiros movimentos",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "durationInFrames": 240
+  },
+  "assets": {},
+  "layers": [
+    {
+      "id": "background",
+      "label": "Fundo",
+      "type": "shape",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1920,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 0,
+      "tracks": [
+        {
+          "property": "opacity",
+          "keyframes": [
+            {
+              "frame": 0,
+              "value": 0,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 24,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "shape": "rectangle",
+      "color": "#151b38"
+    },
+    {
+      "id": "orb",
+      "label": "Forma",
+      "type": "shape",
+      "x": 190,
+      "y": 430,
+      "width": 700,
+      "height": 700,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 1,
+      "tracks": [
+        {
+          "property": "y",
+          "keyframes": [
+            {
+              "frame": 10,
+              "value": 570,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 55,
+              "value": 430
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keyframes": [
+            {
+              "frame": 10,
+              "value": 0,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 55,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "shape": "ellipse",
+      "color": "#a6f0d2"
+    },
+    {
+      "id": "title",
+      "label": "Título",
+      "type": "text",
+      "x": 105,
+      "y": 1240,
+      "width": 870,
+      "height": 300,
+      "scale": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "z": 2,
+      "tracks": [
+        {
+          "property": "x",
+          "keyframes": [
+            {
+              "frame": 28,
+              "value": 15,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 70,
+              "value": 105
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keyframes": [
+            {
+              "frame": 28,
+              "value": 0,
+              "easing": "ease-out"
+            },
+            {
+              "frame": 70,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Cria movimento.",
+      "color": "#ffffff",
+      "fontSize": 126,
+      "fontWeight": 700
+    }
+  ]
+}

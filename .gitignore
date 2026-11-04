@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.remotion-bundle/
+
+.render-jobs/
+exports/
+referencias-pechimpere/
+analise-pechimpere/
+*.frameflow
+*.psd
+*.mp4
+.env
+.env.*
