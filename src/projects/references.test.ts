@@ -54,4 +54,15 @@ describe('referências', () => {
     expect(await exportMp4(project, [], () => {})).toBe('exports/test.mp4');
     expect(Object.keys(body!).sort()).toEqual(['images','project']); expect(body!.project).toEqual(project);
   });
+  it('usa a ponte desktop sem enviar referências ou chamar o servidor web', async () => {
+    const startExport = vi.fn(async () => 'video.mp4');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('window', { frameflowDesktop: { startExport, exportStatus: vi.fn(), cancelExport: vi.fn() } });
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      expect(await exportMp4(project, [], () => {})).toBe('video.mp4');
+      expect(startExport).toHaveBeenCalledWith({project, images: []});
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); }
+  });
 });

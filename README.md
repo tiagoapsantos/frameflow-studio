@@ -23,6 +23,17 @@ Abrir o endereço local indicado pelo Vite, normalmente http://127.0.0.1:5173. A
 - `npm run preview` — servir o build localmente.
 - `npm run check:remotion` — gerar um bundle de verificação para o renderizador em `.remotion-bundle/`.
 
+### Protótipo desktop Electron
+
+- `npm run desktop` — compila e abre a versão desktop de produção sem Vite.
+- `npm run desktop:dev` — inicia Vite em `127.0.0.1:5175` e abre a janela Electron; fecha o servidor quando a janela termina. A porta tem de estar livre.
+- `npm run desktop:build` — cria o frontend em `dist/` e o bundle Remotion em `dist-desktop/`.
+- `npm run desktop:start` — abre o frontend compilado numa janela Electron, sem servidor Vite; executa o build primeiro. É um modo de teste local, não um instalador.
+
+O processo principal carrega a interface de produção pelo protocolo local `frameflow://app/`, com renderer isolado, sandbox, `nodeIntegration` desativado e uma ponte preload limitada a informação de ambiente por IPC. A navegação para outras origens e novas janelas é bloqueada. O modo de desenvolvimento usa Vite local e mantém o endpoint de exportação web existente.
+
+**Limitações desta fase:** a exportação desktop necessita do Edge e dos componentes Remotion instalados localmente; a validação pela interface e o funcionamento sem rede ainda precisam de confirmação. A disponibilidade dos binários, as licenças e o empacotamento devem ser verificados antes de distribuir. Desenvolvimento, produção desktop e browser usam origens/perfis de armazenamento diferentes: projetos no IndexedDB não migram automaticamente; usa backups `.frameflow` para os transportar. Não foi criado instalador nem executável distribuível; o Electron 45 não fornece binários Windows 32-bit.
+
 ## Projetos e assets
 
 Cada projeto incluído encontra-se em `public/projects/<id>/project.json`, com assets em `public/projects/<id>/assets/`. O seletor carrega os JSON incluídos. Na interface, seleciona uma ou várias imagens PNG/WebP: cada imagem válida cria uma camada e uma miniatura. Os bytes e dimensões originais são preservados; a escala inicial ajusta imagens grandes à composição sem alterar as proporções. Ficheiros inválidos são indicados individualmente. As referências `assets` são relativas, por exemplo `"personagem": "personagem.png"`; uma camada de imagem usa `"asset": "personagem"`.
@@ -73,7 +84,7 @@ As coordenadas são expressas em píxeis da composição, independentemente do t
 
 ## Exportação local MP4
 
-Inicia a aplicação com `npm run dev`, abre a composição e escolhe **Exportar MP4**. O processo apresenta progresso e guarda um ficheiro de nome único na pasta `exports/`. A exportação só está disponível no servidor de desenvolvimento local em `127.0.0.1`; `npm run preview` serve apenas a interface. O MP4 usa H.264 e as dimensões, duração e FPS definidos no JSON. As demonstrações usam 1080 × 1920, 24 FPS e 10 segundos.
+Inicia a aplicação com `npm run dev`, abre a composição e escolhe **Exportar MP4**. O processo apresenta progresso e guarda um ficheiro de nome único na pasta `exports/`. Na versão web, a exportação está disponível no servidor de desenvolvimento local em `127.0.0.1`; `npm run preview` serve apenas a interface. Na versão Electron, `npm run desktop` prepara a interface e o bundle Remotion e permite escolher o destino num diálogo nativo. O MP4 usa H.264 e as dimensões, duração e FPS definidos no JSON. As demonstrações usam 1080 × 1920, 24 FPS e 10 segundos.
 
 O navegador envia o projeto e os bytes dos assets importados (incluindo os recuperados do IndexedDB) apenas ao servidor local. O servidor valida o projeto e as referências, limita o pedido a 100 MB, cria uma área temporária dentro de `.render-jobs/` e copia os assets para o bundle Remotion. A área é removida no fim; o vídeo só é movido para `exports/` após renderização concluída. O servidor aceita pedidos do endereço local e da mesma origem. O processo suporta uma exportação de cada vez e exige espaço em disco suficiente. O Remotion usa o Microsoft Edge instalado no Windows, se disponível; em alternativa pode descarregar um navegador compatível ou utilizar `REMOTION_BROWSER_EXECUTABLE` para indicar um executável. As dependências locais de renderização vêm dos pacotes Remotion.
 
@@ -87,7 +98,7 @@ A transparência das imagens é composta sobre as restantes camadas antes da cod
 
 ## Limitações e publicação
 
-O produto é um protótipo: não existe instalador Windows, áudio ou edição individual de filhos de grupos. A exportação requer o servidor de desenvolvimento local e não funciona em `npm run preview`. O armazenamento IndexedDB depende do perfil e da origem do navegador; recomenda-se manter backups. A reprodução de aceitação usa materiais de terceiros que não estão incluídos nas demonstrações públicas e exige confirmação de direitos antes de qualquer publicação. A reprodução não é uma correspondência exata.
+O produto é um protótipo: não existe instalador Windows, áudio ou edição individual de filhos de grupos. Na web, a exportação requer o servidor de desenvolvimento local e não funciona em `npm run preview`. A exportação desktop usa Edge instalado e componentes Remotion locais; o processo de renderização usa um servidor HTTP temporário restrito a localhost, sem Vite nem acesso à Internet necessário. A distribuição offline ainda não está preparada. O armazenamento IndexedDB depende do perfil e da origem do navegador; recomenda-se manter backups. A reprodução de aceitação usa materiais de terceiros que não estão incluídos nas demonstrações públicas e exige confirmação de direitos antes de qualquer publicação. A reprodução não é uma correspondência exata.
 
 A licença do Remotion não é MIT: consulta os termos incluídos no pacote e verifica a elegibilidade para o uso e distribuição pretendidos. As condições podem variar conforme a entidade e a utilização. Ver [arquitetura](ARCHITECTURE.md) e [portefólio](PORTFOLIO.md).
 
@@ -97,3 +108,9 @@ A licença do Remotion não é MIT: consulta os termos incluídos no pacote e ve
 
 
 
+
+A exportação Electron usa uma tarefa de cada vez, valida o projeto e as imagens no processo principal, apresenta progresso e oferece cancelamento. O vídeo é criado numa pasta temporária junto ao destino e os recursos temporários são removidos ao terminar. As referências visuais não são exportadas. A renderização offline requer o Microsoft Edge, os binários locais do Remotion e espaço livre suficiente; ainda não existe empacotamento ou instalador.
+
+## Pacote portátil experimental
+
+`npm run desktop:portable` gera um pacote pessoal x64 em `release-desktop/`, ignorado pelo Git. O build requer previamente o Chromium headless compatível instalado localmente pelo Remotion. O pacote contém Electron, renderer Remotion, Chromium headless e os binários Remotion/FFmpeg; os executáveis nativos ficam fora do ASAR. Chromium inclui `LICENSE.headless_shell`; Electron, Remotion e FFmpeg têm licenças e condições próprias, que devem ser revistas antes de qualquer distribuição. O código próprio continua sem licença declarada. A abertura, exportação e operação sem Internet do pacote ainda exigem validação independente.

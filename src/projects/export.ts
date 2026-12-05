@@ -10,6 +10,11 @@ function toBase64(blob: Blob): Promise<string> {
 }
 export async function exportMp4(project: Project, images: ImportedImage[], onProgress: (message: string, progress: number) => void): Promise<string> {
   const encoded = await Promise.all(images.map(async image => ({ id: image.id, data: await toBase64(image.blob) })));
+  if (typeof window !== 'undefined' && window.frameflowDesktop) {
+    const api = window.frameflowDesktop;
+    const poll = setInterval(() => { void api.exportStatus().then(status => { if (status) onProgress(status.stage, status.progress); }).catch(() => {}); }, 500);
+    try { return await api.startExport({project, images: encoded}); } finally { clearInterval(poll); }
+  }
   let response: Response;
   try { response = await fetch('/api/render', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project, images: encoded }) }); }
   catch { throw new Error('Servidor de exportação indisponível. Inicia a aplicação com npm run dev.'); }

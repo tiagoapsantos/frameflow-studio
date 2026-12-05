@@ -12,3 +12,12 @@ analise-pechimpere/
 *.mp4
 .env
 .env.*
+
+dist-desktop/
+
+release-desktop/
+
+release-diagnostic/
+
+handoff-nova-conta/
+handoff-claude-code/
